@@ -201,17 +201,6 @@ export function TransactionsList({
                       <p className="text-sm text-gray-600 truncate">
                         {tx.name}
                       </p>
-                      <p
-                        className={`text-xs font-medium mt-1 ${
-                          tx.status === "successful"
-                            ? "text-green-600"
-                            : tx.status === "pending"
-                            ? "text-yellow-600"
-                            : "text-red-600"
-                        }`}
-                      >
-                        {tx.status.charAt(0).toUpperCase() + tx.status.slice(1)}
-                      </p>
                     </>
                   )}
                 </div>
