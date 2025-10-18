@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server"
 
 const API_BASE_URL = "https://fe-task-api.mainstack.io"
 
-export async function GET(req: NextRequest, { params }: { params: { path: string[] } }) {
-  const endpoint = params.path.join("/")
+export async function GET(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
+  const { path } = await context.params;
+  const endpoint = path.join("/");
   const url = `${API_BASE_URL}/${endpoint}${req.nextUrl.search}`
 
   try {

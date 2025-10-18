@@ -8,20 +8,26 @@ import FilterModal from "../src/components/dashboard/filter-modal";
 import { useDashboard } from "../src/hooks/use-dashboard";
 
 export default function Dashboard() {
-  const { user, wallet, transactions, loading, error, applyFilters, clearFilters } =
-    useDashboard();
+  const {
+    user,
+    wallet,
+    transactions,
+    loading,
+    error,
+    applyFilters,
+    clearFilters,
+  } = useDashboard();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filterCount, setFilterCount] = useState(0);
 
   const chartData = [
-    { date: "Apr 1", value: 4000 },
-    { date: "Apr 5", value: 6000 },
-    { date: "Apr 10", value: 5500 },
-    { date: "Apr 15", value: 7000 },
-    { date: "Apr 20", value: 6500 },
-    { date: "Apr 25", value: 8000 },
-    { date: "Apr 30", value: 7500 },
-  ];
+  { date: "Apr 1", value: 800 },
+  { date: "Apr 5", value: 4200 },
+  { date: "Apr 10", value: 800 },
+  { date: "Apr 15", value: 3000 },
+  { date: "Apr 20", value: 6000 },
+  { date: "Apr 30", value: 800 },
+];
 
   const handleApplyFilters = (filters: any) => {
     applyFilters(filters);
@@ -33,13 +39,15 @@ export default function Dashboard() {
   };
 
   const clear = () => {
-    clearFilters()
-    setFilterCount(0)
-  }
+    clearFilters();
+    setFilterCount(0);
+  };
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar user={user ?? { id: "", email: "", first_name: "", last_name: "" }} />
+      <Navbar
+        user={user ?? { id: "", email: "", first_name: "", last_name: "" }}
+      />
       <FloatingSidebar />
 
       <main className="pt-20 pl-24 pr-6 pb-6">

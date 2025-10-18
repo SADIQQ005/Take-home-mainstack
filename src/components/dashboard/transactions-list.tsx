@@ -18,6 +18,37 @@ export function TransactionsList({
   onClearFilters,
   filterCount = 0,
 }: TransactionsListProps) {
+  const handleExport = () => {
+    if (!transactions || transactions.length === 0) {
+      alert("No transactions to export.");
+      return;
+    }
+
+    const headers = ["Date", "Title", "Name", "Type", "Status", "Amount"];
+    const rows = transactions.map((tx) => [
+      formatDate(tx.date),
+      tx.title || "-",
+      tx.name || "-",
+      tx.type,
+      tx.status,
+      tx.amount,
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map((row) => row.join(",")),
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "transactions.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   if (loading) {
     return (
       <div className="space-y-3">
@@ -56,7 +87,7 @@ export function TransactionsList({
             Filter
             <ChevronDown size={16} />
           </button>
-          <button className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200 transition-colors flex items-center gap-2">
+          <button onClick={handleExport}  className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200 transition-colors flex items-center gap-2">
             Export list
             <Download size={16} />
           </button>

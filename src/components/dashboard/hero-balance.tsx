@@ -5,8 +5,6 @@ import {
   Line,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
   ResponsiveContainer,
 } from "recharts";
 import type { Wallet } from "../../types";
@@ -52,38 +50,15 @@ export function HeroBalance({
 
           {chartData.length > 0 && (
             <div>
-              <ResponsiveContainer width="100%" height={150}>
+              <ResponsiveContainer width="100%" height={200}>
                 <LineChart
                   data={chartData}
-                  margin={{ top: 10, right: 30, left: 0, bottom: 10 }}
+                  margin={{ top: 20, right: 0, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#f0f0f0"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="date"
-                    stroke="#999"
-                    style={{ fontSize: "12px" }}
-                    tick={{ fill: "#999" }}
-                    axisLine={false}
-                  />
-                  <YAxis
-                    stroke="#999"
-                    style={{ fontSize: "12px" }}
-                    tick={{ fill: "#999" }}
-                    axisLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#fff",
-                      border: "1px solid #e5e7eb",
-                      borderRadius: "8px",
-                    }}
-                  />
+                  <XAxis dataKey="date" hide={true} />
+                  <YAxis hide={true} />
                   <Line
-                    type="natural"
+                    type="monotone"
                     dataKey="value"
                     stroke="#ff9500"
                     strokeWidth={2}
@@ -92,7 +67,7 @@ export function HeroBalance({
                 </LineChart>
               </ResponsiveContainer>
 
-              <div className="mt-6 flex justify-between text-sm text-gray-600">
+              <div className="flex justify-between text-sm text-gray-600">
                 <span>Apr 1, 2022</span>
                 <span>Apr 30, 2022</span>
               </div>
